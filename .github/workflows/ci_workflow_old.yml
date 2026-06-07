@@ -32,23 +32,23 @@ on:
       - '**'
       - '!**.md'
       - '!website/**'
-      - 'website/src/**'
+      - website/src/**
       - '!bazel/**'
       - '!src/wrappers/**'
       - '!share/ci/**'
       - '!.github/workflows/**'
-      - '.github/workflows/ci_workflow_old.yml'
+      - .github/workflows/ci_workflow_old.yml
   pull_request:
     paths:
       - '**'
       - '!**.md'
       - '!website/**'
-      - 'website/src/**'
+      - website/src/**
       - '!bazel/**'
       - '!src/wrappers/**'
       - '!share/ci/**'
       - '!.github/workflows/**'
-      - '.github/workflows/ci_workflow_old.yml'
+      - .github/workflows/ci_workflow_old.yml
 
 permissions:
   contents: read
@@ -56,8 +56,8 @@ permissions:
 jobs:
 
   linux:
-    name: 'Linux vfx${{ matrix.vfx-cy }}' 
-    runs-on: ubuntu-latest
+    name: Linux vfx${{ matrix.vfx-cy }}
+    runs-on: ubuntu-24.04
     container:
       image: aswf/ci-openexr:${{ matrix.vfx-cy }}
       volumes:

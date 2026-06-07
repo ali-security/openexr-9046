@@ -328,7 +328,7 @@ jobs:
             OPENEXR_OPENJPH_VERSION_PATCH; do
             export "$var"=$(grep -E "^#define[[:space:]]+$var" "$OpenEXRConfig" | awk '{print $3}')
           done
-      
+
           share/ci/scripts/validate_install.py "$INSTALL_MANIFEST_PATH" "share/ci/install_manifest/$INSTALL_MANIFEST_FILENAME"
         shell: bash
 

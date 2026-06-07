@@ -18,18 +18,18 @@ on:
     types:
       - opened
     paths:
-      - 'website/**'
+      - website/**
 
 permissions:
   pull-requests: write
 
 jobs:
   pull-request-links:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: readthedocs/actions/preview@cc0920454cf03ca8a3fbd3cbaa2ce2e509e70636 # v1.2
         with:
-          project-slug: "openexr"
-          message-template: "Website preview: {docs-pr-index-url}"
+          project-slug: openexr
+          message-template: 'Website preview: {docs-pr-index-url}'
 
       

@@ -9,7 +9,7 @@ name: Website
 # Run only on changes in the "website" directory or workflow file.
 # Skip the release branches, since the website is built from main.
 #
-# Readthedocs builds the website on ubuntu-20.04, so technically
+# Readthedocs builds the website on ubuntu-24.04, so technically
 # that's the only system that requires the website to build properly,
 # but developers contributing to the website may work on Windows or
 # macOS, so this confirms that it builds properly there, too.
@@ -24,15 +24,14 @@ on:
     branches-ignore:
       - RB-*
     paths:
-      - 'website/**'
-      - '.github/workflows/website.yml'
-      
+      - website/**
+      - .github/workflows/website.yml
   pull_request:
     branches-ignore:
       - RB-*
     paths:
-      - 'website/**'
-      - '.github/workflows/website.yml'
+      - website/**
+      - .github/workflows/website.yml
 
 permissions:
   contents: read
@@ -41,24 +40,23 @@ jobs:
 
   Website:
 
-    name: "Website"
+    name: Website
 
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-          
+        os: [ubuntu-24.04, macos-15, windows-2025]
     env:
       # doxygen 1.10 causes sphinx to fail, so pin to 1.9 for now.
       DOXYGEN_VERSION: 1.9.1
-      
+
     steps:
       - name: Checkout
         uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3.6.0
       - name: Create build directory
         run: mkdir _build
       - name: Install doxygen
-        run: ./website/scripts/install_doxygen.sh ${DOXYGEN_VERSION} 
+        run: ./website/scripts/install_doxygen.sh ${DOXYGEN_VERSION}
         shell: bash
       - name: Install sphinx requirements
         run: |
@@ -73,5 +71,5 @@ jobs:
           cmake --build . --target website --config Release
         working-directory: _build
         shell: bash
-    
-    
+
+
