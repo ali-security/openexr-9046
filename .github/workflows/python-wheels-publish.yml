@@ -8,7 +8,6 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-  
 permissions:
   contents: read
 
@@ -19,15 +18,15 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             arch: x64
           - os: ubuntu-24.04-arm
             arch: arm64
-          - os: macos-13
+          - os: macos-15
             arch: x64
-          - os: macos-latest
+          - os: macos-15
             arch: arm64
-          - os: windows-latest
+          - os: windows-2025
             arch: x64
 
     environment:
@@ -41,14 +40,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
 
-      - name: Install Python 
+      - name: Install Python
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
-          python-version: '3.x'
+          python-version: 3.x
 
       - name: Create sdist
         # Only create it once.
-        if: ${{ matrix.os == 'ubuntu-latest' }}
+        if: ${{ matrix.os == 'ubuntu-24.04' }}
         run: pipx run build --sdist . --outdir wheelhouse
 
       - name: Build wheel
@@ -62,9 +61,9 @@ jobs:
           # Skip python 3.6 since scikit-build-core requires 3.7+
           # Skip 32-bit wheels builds on Windows
           # Also skip the PyPy builds, since they fail the unit tests
-          CIBW_BUILD: "cp38-* cp39-* cp310-* cp311-* cp312-* cp313-*"
-          CIBW_SKIP: "*-win32 *_i686"
-          CIBW_TEST_SKIP: "*arm64"
+          CIBW_BUILD: cp38-* cp39-* cp310-* cp311-* cp312-* cp313-*
+          CIBW_SKIP: '*-win32 *_i686'
+          CIBW_TEST_SKIP: '*arm64'
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -77,8 +76,8 @@ jobs:
   publish-to-pypi:
     name: Publish Python 🐍 distribution 📦 to PyPI
     needs:
-    - build
-    runs-on: ubuntu-latest
+      - build
+    runs-on: ubuntu-24.04
 
     environment:
       name: pypi
@@ -89,35 +88,35 @@ jobs:
 
     steps:
 
-    - name: Download ubuntu-latest-x64 artifacts
-      uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-      with:
-        name: wheels-ubuntu-latest-x64
-        path: dist
+      - name: Download ubuntu-24.04-x64 artifacts
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: wheels-ubuntu-24.04-x64
+          path: dist
 
-    - name: Download ubuntu-24.04-arm-arm64 artifacts
-      uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-      with:
-        name: wheels-ubuntu-24.04-arm-arm64
-        path: dist
+      - name: Download ubuntu-24.04-arm-arm64 artifacts
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: wheels-ubuntu-24.04-arm-arm64
+          path: dist
 
-    - name: Download macos-13-x64 artifacts
-      uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-      with:
-        name: wheels-macos-13-x64
-        path: dist
+      - name: Download macos-15-x64 artifacts
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: wheels-macos-15-x64
+          path: dist
 
-    - name: Download macos-latest-arm64
-      uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-      with:
-        name: wheels-macos-latest-arm64
-        path: dist
+      - name: Download macos-15-arm64
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: wheels-macos-15-arm64
+          path: dist
 
-    - name: Download windows-latest-x64 artifacts
-      uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-      with:
-        name: wheels-windows-latest-x64
-        path: dist
+      - name: Download windows-2025-x64 artifacts
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: wheels-windows-2025-x64
+          path: dist
 
-    - name: Publish distribution 📦 to PyPI
-      uses: pypa/gh-action-pypi-publish@67339c736fd9354cd4f8cb0b744f2b82a74b5c70 # v1.12.3
+      - name: Publish distribution 📦 to PyPI
+        uses: pypa/gh-action-pypi-publish@67339c736fd9354cd4f8cb0b744f2b82a74b5c70 # v1.12.3

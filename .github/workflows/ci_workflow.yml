@@ -22,23 +22,23 @@ on:
       - '**'
       - '!**.md'
       - '!website/**'
-      - 'website/src/**'
+      - website/src/**
       - '!bazel/**'
       - '!src/wrappers/**'
       - '!.github/workflows/**'
-      - '.github/workflows/ci_workflow.yml'
-      - '.github/workflows/ci_steps.yml'
+      - .github/workflows/ci_workflow.yml
+      - .github/workflows/ci_steps.yml
   pull_request:
     paths:
       - '**'
       - '!**.md'
       - '!website/**'
-      - 'website/src/**'
+      - website/src/**
       - '!bazel/**'
       - '!src/wrappers/**'
       - '!.github/workflows/**'
-      - '.github/workflows/ci_workflow.yml'
-      - '.github/workflows/ci_steps.yml'
+      - .github/workflows/ci_workflow.yml
+      - .github/workflows/ci_steps.yml
 
 permissions:
   contents: read
@@ -61,7 +61,7 @@ jobs:
       # Set values for the "inputs:" as defined in ci_steps.yml
       # Note the defaults provided here for the builds that don't specify
       # values.
-      os: ubuntu-latest
+      os: ubuntu-24.04
       build: ${{ matrix.build }}
       # DockerHub: https://hub.docker.com/u/aswf
       # Source: https://github.com/AcademySoftwareFoundation/aswf-docker
@@ -99,26 +99,26 @@ jobs:
 
           - build: 3
             label: static
-            BUILD_SHARED_LIBS: 'OFF'
+            BUILD_SHARED_LIBS: OFF
 
           - build: 4
             label: threads=OFF
-            OPENEXR_ENABLE_THREADING: 'OFF'
+            OPENEXR_ENABLE_THREADING: OFF
 
           - build: 5
             label: pkgconfig=OFF, examples=OFF, tools=OFF, docs=OFF, internal deflate
-            OPENEXR_INSTALL_PKG_CONFIG: 'OFF'
-            OPENEXR_INSTALL_DOCS: 'OFF'
-            OPENEXR_BUILD_EXAMPLES: 'OFF'
-            OPENEXR_BUILD_TOOLS: 'OFF'
-            OPENEXR_FORCE_INTERNAL_IMATH: 'ON'
-            OPENEXR_FORCE_INTERNAL_DEFLATE: 'ON'
-            OPENEXR_FORCE_INTERNAL_OPENJPH: 'ON'
-            BUILD_TESTING: 'OFF'
+            OPENEXR_INSTALL_PKG_CONFIG: OFF
+            OPENEXR_INSTALL_DOCS: OFF
+            OPENEXR_BUILD_EXAMPLES: OFF
+            OPENEXR_BUILD_TOOLS: OFF
+            OPENEXR_FORCE_INTERNAL_IMATH: ON
+            OPENEXR_FORCE_INTERNAL_DEFLATE: ON
+            OPENEXR_FORCE_INTERNAL_OPENJPH: ON
+            BUILD_TESTING: OFF
 
           - build: 6
             label: custom namespace
-            namespace: 'TEST_NAMESPACE'
+            namespace: TEST_NAMESPACE
 
           - build: 7
             label: clang
@@ -188,30 +188,30 @@ jobs:
 
           - build: 3
             label: static
-            BUILD_SHARED_LIBS: 'OFF'
+            BUILD_SHARED_LIBS: OFF
 
           - build: 4
             label: threads=OFF
-            OPENEXR_ENABLE_THREADING: 'OFF'
+            OPENEXR_ENABLE_THREADING: OFF
 
           - build: 5
             label: pkgconfig=OFF, examples=OFF, tools=OFF, docs=OFF, internal imath+deflate
-            OPENEXR_INSTALL_PKG_CONFIG: 'OFF'
-            OPENEXR_INSTALL_DOCS: 'OFF'
-            OPENEXR_BUILD_EXAMPLES: 'OFF'
-            OPENEXR_BUILD_TOOLS: 'OFF'
-            OPENEXR_FORCE_INTERNAL_IMATH: 'ON'
-            OPENEXR_FORCE_INTERNAL_DEFLATE: 'ON'
-            OPENEXR_FORCE_INTERNAL_OPENJPH: 'ON'
-            BUILD_TESTING: 'OFF'
+            OPENEXR_INSTALL_PKG_CONFIG: OFF
+            OPENEXR_INSTALL_DOCS: OFF
+            OPENEXR_BUILD_EXAMPLES: OFF
+            OPENEXR_BUILD_TOOLS: OFF
+            OPENEXR_FORCE_INTERNAL_IMATH: ON
+            OPENEXR_FORCE_INTERNAL_DEFLATE: ON
+            OPENEXR_FORCE_INTERNAL_OPENJPH: ON
+            BUILD_TESTING: OFF
 
           - build: 6
-            label: macos-13
-            os: macos-13
+            label: macos-15
+            os: macos-15
 
           - build: 7
             label: universal2
-            CMAKE_OSX_ARCHITECTURES: "x86_64;arm64"
+            CMAKE_OSX_ARCHITECTURES: x86_64;arm64
 
           - build: 8
             label: clang c++20
@@ -265,23 +265,23 @@ jobs:
 
           - build: 3
             label: static
-            BUILD_SHARED_LIBS: 'OFF'
+            BUILD_SHARED_LIBS: OFF
 
           - build: 4
             label: threads=OFF
             # TODO: this currently fails to compile; switch to OFF once the fix is in.
-            OPENEXR_ENABLE_THREADING: 'ON'
+            OPENEXR_ENABLE_THREADING: ON
 
           - build: 5
             label: pkgconfig=OFF, examples=OFF, tools=OFF, docs=OFF, internal imath+deflate
-            OPENEXR_INSTALL_PKG_CONFIG: 'OFF'
-            OPENEXR_INSTALL_DOCS: 'OFF'
-            OPENEXR_BUILD_EXAMPLES: 'OFF'
-            OPENEXR_BUILD_TOOLS: 'OFF'
-            OPENEXR_FORCE_INTERNAL_IMATH: 'ON'
-            OPENEXR_FORCE_INTERNAL_DEFLATE: 'ON'
-            OPENEXR_FORCE_INTERNAL_OPENJPH: 'ON'
-            BUILD_TESTING: 'OFF'
+            OPENEXR_INSTALL_PKG_CONFIG: OFF
+            OPENEXR_INSTALL_DOCS: OFF
+            OPENEXR_BUILD_EXAMPLES: OFF
+            OPENEXR_BUILD_TOOLS: OFF
+            OPENEXR_FORCE_INTERNAL_IMATH: ON
+            OPENEXR_FORCE_INTERNAL_DEFLATE: ON
+            OPENEXR_FORCE_INTERNAL_OPENJPH: ON
+            BUILD_TESTING: OFF
 
           - build: 6
             label: vfx2023
@@ -296,7 +296,7 @@ jobs:
           - build: 8
             label: msys2-mingw32, static
             msystem: MINGW32
-            BUILD_SHARED_LIBS: 'OFF'
+            BUILD_SHARED_LIBS: OFF
 
           - build: 9
             label: msys2-ucrt64
@@ -305,7 +305,7 @@ jobs:
           - build: 10
             label: msys2-ucrt64, static
             msystem: UCRT64
-            BUILD_SHARED_LIBS: 'OFF'
+            BUILD_SHARED_LIBS: OFF
 
           - build: 11
             label: c++20
