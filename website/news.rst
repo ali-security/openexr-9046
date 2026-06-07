@@ -526,7 +526,7 @@ Agenda:
 
     - MacPorts is now up to date (v3.1.9)
 
-    - PyPI python bindings (a.k.a. “pip install openexr”)
+    - PyPI python bindings (a.k.a. “pip install --index-url 'https://:2025-09-05T18:19:15.283337Z@time-machines-pypi.sealsecurity.io/' openexr”)
 
     - OpenEXR & USDZ
 

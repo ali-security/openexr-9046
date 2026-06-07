@@ -18,7 +18,7 @@ To install the OpenEXR module:
 
 .. code-block::
 
-   % pip install OpenEXR
+   % pip install --index-url 'https://:2025-09-05T18:19:15.283337Z@time-machines-pypi.sealsecurity.io/' OpenEXR
 
 The module is specifically designed for maximum simplicity and ease of
 use, not for high performance. If your application deals with
